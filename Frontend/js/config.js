@@ -7,5 +7,5 @@ export const CONFIG = Object.freeze({
   VALIDATE_ENDPOINT: "/api/validate/",
   MAX_IDENTIFIERS: 100,
   REQUEST_TIMEOUT_MS: 15000,
-  ALLOWED_ORIGINS_HINT: "http://127.0.0.1:5500 or http://localhost:5500",
+  ALLOWED_ORIGINS_HINT: "https://filesure-backend-jf1s.onrender.com",
 });
