@@ -1,0 +1,101 @@
+record_id,identifier,identifier_type,entity_name,registration_state,registration_year,expected_status,validation_reason,data_source
+FS-001,L10000MH1985PLC000001,CIN,Synthetic Test Company 001,MH,1985,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-002,U10001DL1986PTC000002,CIN,Synthetic Test Company 002,DL,1986,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-003,L10002KA1987OPC000003,CIN,Synthetic Test Company 003,KA,1987,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-004,U10003TN1988PLC000004,CIN,Synthetic Test Company 004,TN,1988,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-005,L10004AP1989PTC000005,CIN,Synthetic Test Company 005,AP,1989,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-006,U10005TS1990OPC000006,CIN,Synthetic Test Company 006,TS,1990,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-007,L10006GJ1991PLC000007,CIN,Synthetic Test Company 007,GJ,1991,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-008,U10007WB1992PTC000008,CIN,Synthetic Test Company 008,WB,1992,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-009,L10008UP1993OPC000009,CIN,Synthetic Test Company 009,UP,1993,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-010,U10009RJ1994PLC000010,CIN,Synthetic Test Company 010,RJ,1994,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-011,L10010MH1995PTC000011,CIN,Synthetic Test Company 011,MH,1995,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-012,U10011DL1996OPC000012,CIN,Synthetic Test Company 012,DL,1996,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-013,L10012KA1997PLC000013,CIN,Synthetic Test Company 013,KA,1997,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-014,U10013TN1998PTC000014,CIN,Synthetic Test Company 014,TN,1998,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-015,L10014AP1999OPC000015,CIN,Synthetic Test Company 015,AP,1999,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-016,U10015TS2000PLC000016,CIN,Synthetic Test Company 016,TS,2000,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-017,L10016GJ2001PTC000017,CIN,Synthetic Test Company 017,GJ,2001,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-018,U10017WB2002OPC000018,CIN,Synthetic Test Company 018,WB,2002,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-019,L10018UP2003PLC000019,CIN,Synthetic Test Company 019,UP,2003,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-020,U10019RJ2004PTC000020,CIN,Synthetic Test Company 020,RJ,2004,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-021,L10020MH2005OPC000021,CIN,Synthetic Test Company 021,MH,2005,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-022,U10021DL2006PLC000022,CIN,Synthetic Test Company 022,DL,2006,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-023,L10022KA2007PTC000023,CIN,Synthetic Test Company 023,KA,2007,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-024,U10023TN2008OPC000024,CIN,Synthetic Test Company 024,TN,2008,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-025,L10024AP2009PLC000025,CIN,Synthetic Test Company 025,AP,2009,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-026,U10025TS2010PTC000026,CIN,Synthetic Test Company 026,TS,2010,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-027,L10026GJ2011OPC000027,CIN,Synthetic Test Company 027,GJ,2011,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-028,U10027WB2012PLC000028,CIN,Synthetic Test Company 028,WB,2012,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-029,L10028UP2013PTC000029,CIN,Synthetic Test Company 029,UP,2013,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-030,U10029RJ2014OPC000030,CIN,Synthetic Test Company 030,RJ,2014,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-031,L10030MH2015PLC000031,CIN,Synthetic Test Company 031,MH,2015,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-032,U10031DL2016PTC000032,CIN,Synthetic Test Company 032,DL,2016,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-033,L10032KA2017OPC000033,CIN,Synthetic Test Company 033,KA,2017,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-034,U10033TN2018PLC000034,CIN,Synthetic Test Company 034,TN,2018,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-035,L10034AP2019PTC000035,CIN,Synthetic Test Company 035,AP,2019,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-036,U10035TS2020OPC000036,CIN,Synthetic Test Company 036,TS,2020,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-037,L10036GJ2021PLC000037,CIN,Synthetic Test Company 037,GJ,2021,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-038,U10037WB2022PTC000038,CIN,Synthetic Test Company 038,WB,2022,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-039,L10038UP2023OPC000039,CIN,Synthetic Test Company 039,UP,2023,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-040,U10039RJ2024PLC000040,CIN,Synthetic Test Company 040,RJ,2024,Valid,Matches the expected 21-character CIN structure; synthetic test value only.,Synthetic Test Data
+FS-041,AAA-0001,LLPIN,Synthetic Test LLP 001,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-042,ABH-0002,LLPIN,Synthetic Test LLP 002,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-043,ACO-0003,LLPIN,Synthetic Test LLP 003,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-044,ADV-0004,LLPIN,Synthetic Test LLP 004,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-045,AEC-0005,LLPIN,Synthetic Test LLP 005,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-046,AFJ-0006,LLPIN,Synthetic Test LLP 006,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-047,AGQ-0007,LLPIN,Synthetic Test LLP 007,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-048,AHX-0008,LLPIN,Synthetic Test LLP 008,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-049,AIE-0009,LLPIN,Synthetic Test LLP 009,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-050,AJL-0010,LLPIN,Synthetic Test LLP 010,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-051,AKS-0011,LLPIN,Synthetic Test LLP 011,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-052,ALZ-0012,LLPIN,Synthetic Test LLP 012,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-053,AMG-0013,LLPIN,Synthetic Test LLP 013,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-054,ANN-0014,LLPIN,Synthetic Test LLP 014,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-055,AOU-0015,LLPIN,Synthetic Test LLP 015,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-056,APB-0016,LLPIN,Synthetic Test LLP 016,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-057,AQI-0017,LLPIN,Synthetic Test LLP 017,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-058,ARP-0018,LLPIN,Synthetic Test LLP 018,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-059,ASW-0019,LLPIN,Synthetic Test LLP 019,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-060,ATD-0020,LLPIN,Synthetic Test LLP 020,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-061,AUK-0021,LLPIN,Synthetic Test LLP 021,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-062,AVR-0022,LLPIN,Synthetic Test LLP 022,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-063,AWY-0023,LLPIN,Synthetic Test LLP 023,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-064,AXF-0024,LLPIN,Synthetic Test LLP 024,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-065,AYM-0025,LLPIN,Synthetic Test LLP 025,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-066,AZT-0026,LLPIN,Synthetic Test LLP 026,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-067,BAA-0027,LLPIN,Synthetic Test LLP 027,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-068,BBH-0028,LLPIN,Synthetic Test LLP 028,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-069,BCO-0029,LLPIN,Synthetic Test LLP 029,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-070,BDV-0030,LLPIN,Synthetic Test LLP 030,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-071,BEC-0031,LLPIN,Synthetic Test LLP 031,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-072,BFJ-0032,LLPIN,Synthetic Test LLP 032,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-073,BGQ-0033,LLPIN,Synthetic Test LLP 033,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-074,BHX-0034,LLPIN,Synthetic Test LLP 034,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-075,BIE-0035,LLPIN,Synthetic Test LLP 035,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-076,BJL-0036,LLPIN,Synthetic Test LLP 036,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-077,BKS-0037,LLPIN,Synthetic Test LLP 037,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-078,BLZ-0038,LLPIN,Synthetic Test LLP 038,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-079,BMG-0039,LLPIN,Synthetic Test LLP 039,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-080,BNN-0040,LLPIN,Synthetic Test LLP 040,,,Valid,Matches the expected LLPIN format; synthetic test value only.,Synthetic Test Data
+FS-081,L1234MH2020PLC000001,CIN,Synthetic Invalid CIN Test 01,,,Invalid,Deliberately malformed CIN test value; validator should reject it.,Synthetic Test Data
+FS-082,X12345MH2020PLC000002,CIN,Synthetic Invalid CIN Test 02,,,Invalid,Deliberately malformed CIN test value; validator should reject it.,Synthetic Test Data
+FS-083,L12345M12020PLC000003,CIN,Synthetic Invalid CIN Test 03,,,Invalid,Deliberately malformed CIN test value; validator should reject it.,Synthetic Test Data
+FS-084,L12345MH20A0PLC000004,CIN,Synthetic Invalid CIN Test 04,,,Invalid,Deliberately malformed CIN test value; validator should reject it.,Synthetic Test Data
+FS-085,L12345MH2020PLX000005,CIN,Synthetic Invalid CIN Test 05,,,Invalid,Deliberately malformed CIN test value; validator should reject it.,Synthetic Test Data
+FS-086,L12345MH2020PLC00000A,CIN,Synthetic Invalid CIN Test 06,,,Invalid,Deliberately malformed CIN test value; validator should reject it.,Synthetic Test Data
+FS-087,L12345MH2020PLC0000067,CIN,Synthetic Invalid CIN Test 07,,,Invalid,Deliberately malformed CIN test value; validator should reject it.,Synthetic Test Data
+FS-088,12345MH2020PLC000008,CIN,Synthetic Invalid CIN Test 08,,,Invalid,Deliberately malformed CIN test value; validator should reject it.,Synthetic Test Data
+FS-089,L12345MHT020PLC000009,CIN,Synthetic Invalid CIN Test 09,,,Invalid,Deliberately malformed CIN test value; validator should reject it.,Synthetic Test Data
+FS-090,U12345MH2020PL0000010,CIN,Synthetic Invalid CIN Test 10,,,Invalid,Deliberately malformed CIN test value; validator should reject it.,Synthetic Test Data
+FS-091,AA-1234,LLPIN,Synthetic Invalid LLPIN Test 01,,,Invalid,Deliberately malformed LLPIN test value; validator should reject it.,Synthetic Test Data
+FS-092,AAAA-1234,LLPIN,Synthetic Invalid LLPIN Test 02,,,Invalid,Deliberately malformed LLPIN test value; validator should reject it.,Synthetic Test Data
+FS-093,AAA1234,LLPIN,Synthetic Invalid LLPIN Test 03,,,Invalid,Deliberately malformed LLPIN test value; validator should reject it.,Synthetic Test Data
+FS-094,AAA-123,LLPIN,Synthetic Invalid LLPIN Test 04,,,Invalid,Deliberately malformed LLPIN test value; validator should reject it.,Synthetic Test Data
+FS-095,AAA-12345,LLPIN,Synthetic Invalid LLPIN Test 05,,,Invalid,Deliberately malformed LLPIN test value; validator should reject it.,Synthetic Test Data
+FS-096,aaa-1234,LLPIN,Synthetic Invalid LLPIN Test 06,,,Invalid,Deliberately malformed LLPIN test value; validator should reject it.,Synthetic Test Data
+FS-097,12A-1234,LLPIN,Synthetic Invalid LLPIN Test 07,,,Invalid,Deliberately malformed LLPIN test value; validator should reject it.,Synthetic Test Data
+FS-098,A1A-1234,LLPIN,Synthetic Invalid LLPIN Test 08,,,Invalid,Deliberately malformed LLPIN test value; validator should reject it.,Synthetic Test Data
+FS-099,AAA_ABCD,LLPIN,Synthetic Invalid LLPIN Test 09,,,Invalid,Deliberately malformed LLPIN test value; validator should reject it.,Synthetic Test Data
+FS-100,ABC-12X4,LLPIN,Synthetic Invalid LLPIN Test 10,,,Invalid,Deliberately malformed LLPIN test value; validator should reject it.,Synthetic Test Data

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FileSure CIN and LLPIN Identifier Checker — Validate and structurally decode Indian Corporate Identity Numbers (CIN) and Limited Liability Partnership Identification Numbers (LLPIN).">
+  <meta name="theme-color" content="#0a0d0b">
+  <title>FileSure — CIN &amp; LLPIN Identifier Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation / Brand Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">FileSure</span>
+          <span class="brand-subtitle">CIN &amp; LLPIN Identifier Checker</span>
+        </div>
+      </div>
+
+      <div
+        id="api-status"
+        class="api-status"
+        data-state="idle"
+        role="status"
+        aria-live="polite"
+        title="Backend connection status updates when a validation request is sent."
+      >
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="api-status-label" class="status-label">API Not Checked</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <!-- Hero Intro -->
+    <section class="hero" aria-labelledby="intro-heading">
+      <p class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        Structural Compliance Intelligence
+      </p>
+      <h1 id="intro-heading" class="hero-heading">
+        Know What Your CIN <span class="hero-accent">Reveals.</span>
+      </h1>
+      <p class="hero-copy">
+        Validate and structurally decode up to <strong>100 CIN or LLPIN identifiers</strong> in a single batch. Built for chartered accountants, legal teams, and business owners—powered directly by the FileSure Django API.
+      </p>
+    </section>
+
+    <!-- Alert / Feedback Banner -->
+    <div
+      id="alert-banner"
+      class="alert-banner"
+      role="alert"
+      aria-live="assertive"
+      hidden
+    >
+      <span class="alert-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </span>
+      <div id="alert-content" class="alert-content"></div>
+      <button
+        type="button"
+        id="alert-dismiss"
+        class="alert-dismiss"
+        aria-label="Dismiss notification"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Focal Identifier Input Workspace -->
+    <section class="input-stage" aria-label="Identifier submission">
+      <div class="card input-card">
+        <form id="validate-form" novalidate>
+          <div class="console-header">
+            <div class="console-heading">
+              <h2 class="card-title">Enter Identifiers</h2>
+              <p class="card-desc">Paste one or more CINs / LLPINs separated by new lines, commas, semicolons, or tabs.</p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="identifiers-input" class="sr-only">CIN or LLPIN identifiers</label>
+            <textarea
+              id="identifiers-input"
+              name="identifiers"
+              class="identifier-textarea"
+              rows="5"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="characters"
+              placeholder="L17110MH1973PLC019786&#10;U74140DL2020PTC123456&#10;AAA-1234"
+              aria-describedby="input-hint"
+            ></textarea>
+            <div id="input-hint" class="input-hint">
+              <span id="duplicate-notice" class="duplicate-notice" hidden></span>
+              <span class="shortcut-hint">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to validate</span>
+            </div>
+          </div>
+
+          <!-- Prominent Drag-and-Drop File Upload Area -->
+          <div
+            id="upload-dropzone"
+            class="upload-dropzone"
+            role="region"
+            aria-label="Upload TXT or CSV identifier file"
+          >
+            <div class="dropzone-lead">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <div class="dropzone-copy">
+                <p class="dropzone-title">Have a file containing identifiers?</p>
+                <p class="dropzone-desc">Upload a TXT or CSV file instead of typing manually.</p>
+                <p id="import-status" class="import-status" aria-live="polite" hidden></p>
+              </div>
+            </div>
+
+            <div class="dropzone-actions">
+              <span class="dropzone-hint">or drag &amp; drop here</span>
+              <label for="file-import-input" class="btn btn-secondary btn-sm file-btn">
+                Choose File
+                <input
+                  type="file"
+                  id="file-import-input"
+                  accept=".txt,.csv,text/plain,text/csv"
+                  class="sr-only"
+                >
+              </label>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <div class="action-bar-left">
+              <button type="button" id="clear-btn" class="btn btn-ghost">Clear</button>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary">
+              <span class="btn-spinner" aria-hidden="true" hidden></span>
+              <span id="submit-label">Validate Identifiers</span>
+              <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Summary KPI Section -->
+    <section id="summary-section" class="summary-section" aria-labelledby="summary-heading" hidden>
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Batch Overview</p>
+          <h2 id="summary-heading" class="section-title">Validation Summary</h2>
+        </div>
+        <p id="response-meta" class="section-meta"></p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-total">
+          <span class="kpi-label">
+            <span class="kpi-dot" aria-hidden="true"></span>
+            Total Identifiers
+          </span>
+          <strong id="kpi-total" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card kpi-valid">
+          <span class="kpi-label">
+            <span class="kpi-dot" aria-hidden="true"></span>
+            Valid
+          </span>
+          <strong id="kpi-valid" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card kpi-invalid">
+          <span class="kpi-label">
+            <span class="kpi-dot" aria-hidden="true"></span>
+            Invalid
+          </span>
+          <strong id="kpi-invalid" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card kpi-cin">
+          <span class="kpi-label">
+            <span class="kpi-dot" aria-hidden="true"></span>
+            Companies (CIN)
+          </span>
+          <strong id="kpi-companies" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card kpi-llpin">
+          <span class="kpi-label">
+            <span class="kpi-dot" aria-hidden="true"></span>
+            LLPs (LLPIN)
+          </span>
+          <strong id="kpi-llps" class="kpi-value">0</strong>
+        </div>
+      </div>
+
+      <!-- Batch Validity Ratio Bar (calculated strictly from API summary counts) -->
+      <div id="validity-ratio" class="validity-ratio" hidden>
+        <div class="ratio-track" aria-hidden="true">
+          <div id="ratio-valid-fill" class="ratio-fill is-valid"></div>
+          <div id="ratio-invalid-fill" class="ratio-fill is-invalid"></div>
+        </div>
+        <div class="ratio-legend">
+          <span id="ratio-valid-label" class="ratio-stat is-valid"></span>
+          <span id="ratio-invalid-label" class="ratio-stat is-invalid"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results-section" class="card results-card" aria-labelledby="results-heading" hidden>
+      <div class="results-toolbar">
+        <div class="toolbar-top">
+          <div class="results-heading-block">
+            <h2 id="results-heading" class="card-title">Validation Results</h2>
+            <p id="results-count-label" class="results-count-pill"></p>
+          </div>
+          <div class="export-group">
+            <button type="button" id="export-csv-btn" class="btn btn-export btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Export CSV
+            </button>
+            <button type="button" id="export-json-btn" class="btn btn-export btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Export JSON
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="filter-pills" role="group" aria-label="Filter validation results">
+            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-filter="valid" aria-pressed="false">Valid</button>
+            <button type="button" class="filter-pill" data-filter="invalid" aria-pressed="false">Invalid</button>
+            <button type="button" class="filter-pill" data-filter="CIN" aria-pressed="false">CIN</button>
+            <button type="button" class="filter-pill" data-filter="LLPIN" aria-pressed="false">LLPIN</button>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <label for="search-input" class="sr-only">Search results</label>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Search identifier, state, year, error…"
+              autocomplete="off"
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="results-heading">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th scope="col">Identifier</th>
+              <th scope="col">Type</th>
+              <th scope="col">Status</th>
+              <th scope="col">Decoded Summary / Validation Errors</th>
+              <th scope="col" class="col-action">Action</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="empty-filter-state" class="empty-state" hidden>
+        <p class="empty-title">No results match your current filter</p>
+        <p class="empty-desc">Try switching filter tabs or clearing your search query.</p>
+        <button type="button" id="reset-filters-btn" class="btn btn-secondary btn-sm">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- Initial Empty Hint -->
+    <section id="welcome-state" class="welcome-state" aria-label="Getting started">
+      <div class="welcome-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="welcome-title">Ready for your batch</h2>
+        <p class="welcome-desc">
+          Paste identifiers above or upload a <code>.txt</code> / <code>.csv</code> file (including previously exported FileSure reports) to run your first check.
+        </p>
+      </div>
+    </section>
+
+    <!-- Elegant CIN & LLPIN Format Reference Section -->
+    <section class="reference-section" aria-labelledby="reference-heading">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Identifier Anatomy</p>
+          <h2 id="reference-heading" class="section-title">Format Reference</h2>
+        </div>
+        <p class="section-meta scope-note">Structural format validation only — does not retrieve live MCA master data (company names, directors, or registration status).</p>
+      </div>
+
+      <div class="reference-grid">
+        <!-- CIN Anatomy Card -->
+        <article class="card ref-card">
+          <div class="ref-card-top">
+            <span class="badge badge-cin">CIN</span>
+            <span class="ref-meta">21 characters &middot; Companies</span>
+          </div>
+
+          <div class="anatomy-strip" aria-label="Example CIN broken into six segments">
+            <div class="anatomy-seg is-lime">
+              <span class="seg-code">L</span>
+              <span class="seg-label">Listing</span>
+            </div>
+            <div class="anatomy-seg">
+              <span class="seg-code">17110</span>
+              <span class="seg-label">Industry</span>
+            </div>
+            <div class="anatomy-seg">
+              <span class="seg-code">MH</span>
+              <span class="seg-label">State</span>
+            </div>
+            <div class="anatomy-seg">
+              <span class="seg-code">1973</span>
+              <span class="seg-label">Year</span>
+            </div>
+            <div class="anatomy-seg">
+              <span class="seg-code">PLC</span>
+              <span class="seg-label">Type</span>
+            </div>
+            <div class="anatomy-seg">
+              <span class="seg-code">019786</span>
+              <span class="seg-label">Reg. No.</span>
+            </div>
+          </div>
+
+          <ul class="ref-breakdown">
+            <li><strong>L / U</strong><span>Listing status (Listed or Unlisted)</span></li>
+            <li><strong>17110</strong><span>5-digit industry classification code</span></li>
+            <li><strong>MH</strong><span>2-letter state or union territory code</span></li>
+            <li><strong>1973</strong><span>4-digit year of incorporation</span></li>
+            <li><strong>PLC</strong><span>3-letter company type (e.g., PLC, PTC, GOI)</span></li>
+            <li><strong>019786</strong><span>6-digit sequential registration number</span></li>
+          </ul>
+
+          <p class="ref-footnote">
+            Legacy state codes (<code>DD</code>, <code>DN</code>, <code>OR</code>, <code>UT</code>) are accepted and flagged with a legacy badge for historical verification.
+          </p>
+        </article>
+
+        <!-- LLPIN Anatomy Card -->
+        <article class="card ref-card">
+          <div class="ref-card-top">
+            <span class="badge badge-llpin">LLPIN</span>
+            <span class="ref-meta">8 characters &middot; LLPs</span>
+          </div>
+
+          <div class="anatomy-strip anatomy-llpin" aria-label="Example LLPIN broken into three segments">
+            <div class="anatomy-seg is-teal">
+              <span class="seg-code">AAA</span>
+              <span class="seg-label">Letter Series</span>
+            </div>
+            <div class="anatomy-seg is-sep" aria-hidden="true">
+              <span class="seg-code">-</span>
+              <span class="seg-label">Hyphen</span>
+            </div>
+            <div class="anatomy-seg is-teal">
+              <span class="seg-code">1234</span>
+              <span class="seg-label">Serial No.</span>
+            </div>
+          </div>
+
+          <p class="ref-note">
+            An LLPIN consists of three uppercase letters, a hyphen, and four digits. Unlike a CIN, it is a sequential identifier only.
+          </p>
+
+          <div class="ref-callout">
+            <span class="ref-callout-title">Not encoded in LLPIN</span>
+            <p>Listing status, state / UT, incorporation year, and company type are <strong>not embedded</strong> in an LLPIN and require an MCA master data lookup.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal Dialog -->
+  <dialog id="detail-dialog" class="detail-dialog" closedby="any" aria-labelledby="detail-dialog-title">
+    <div class="dialog-surface">
+      <div class="dialog-header">
+        <div class="dialog-heading-group">
+          <div id="dialog-badges" class="dialog-badges"></div>
+          <h2 id="detail-dialog-title" class="dialog-title mono"></h2>
+          <p id="dialog-normalized" class="dialog-normalized" hidden></p>
+        </div>
+        <button type="button" id="dialog-close-btn" class="icon-btn" aria-label="Close detail view">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="dialog-body" class="dialog-body"></div>
+
+      <div class="dialog-footer">
+        <button type="button" id="dialog-copy-btn" class="btn btn-secondary btn-sm">Copy Identifier</button>
+        <button type="button" id="dialog-done-btn" class="btn btn-primary btn-sm">Close</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
