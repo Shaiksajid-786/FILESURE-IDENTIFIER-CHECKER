@@ -1,4 +1,3 @@
-
 from rest_framework import serializers
 
 
@@ -6,9 +5,10 @@ class IdentifierRequestSerializer(serializers.Serializer):
     identifiers = serializers.ListField(
         child=serializers.CharField(
             allow_blank=False,
-            trim_whitespace=True
+            trim_whitespace=True,
+            max_length=50,
         ),
-        allow_empty=False
+        allow_empty=False,
     )
 
     def validate_identifiers(self, value):

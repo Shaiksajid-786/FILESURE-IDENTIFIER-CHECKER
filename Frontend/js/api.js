@@ -48,6 +48,20 @@ function flattenSerializerErrors(errors) {
 }
 
 /**
+ * Detect whether a response body snippet looks like an HTML document/page.
+ * @param {string} contentType
+ * @param {string} bodyText
+ * @returns {boolean}
+ */
+function looksLikeHtml(contentType, bodyText) {
+  if (contentType.includes("text/html")) {
+    return true;
+  }
+  const head = bodyText.trimStart().slice(0, 120).toLowerCase();
+  return head.startsWith("<!doctype html") || head.startsWith("<html");
+}
+
+/**
  * Validate a batch of CIN / LLPIN identifiers against the Django API.
  *
  * @param {string[]} identifiers
@@ -72,17 +86,57 @@ export async function validateIdentifiers(identifiers) {
   } catch (err) {
     if (err && err.name === "AbortError") {
       throw new ApiError(
-        `Request timed out after ${Math.round(CONFIG.REQUEST_TIMEOUT_MS / 1000)} seconds while contacting ${url}.`,
+        `Request timed out after ${Math.round(CONFIG.REQUEST_TIMEOUT_MS / 1000)} seconds while contacting ${url}. If the backend is waking up on Render, please retry in a moment.`,
         { type: "timeout", reachable: false }
       );
     }
 
     throw new ApiError(
-      `Unable to reach the Django API at ${url}. Ensure the backend server is running and this frontend is served from an allowed origin (${CONFIG.ALLOWED_ORIGINS_HINT}).`,
+      `Unable to reach the Django API at ${url}. Verify that the backend service is running and allows requests from this origin (${CONFIG.ALLOWED_ORIGINS_HINT}).`,
       { type: "network", reachable: false }
     );
   } finally {
     window.clearTimeout(timerId);
+  }
+
+  const contentType = (response.headers.get("content-type") || "").toLowerCase();
+  const isJsonContentType =
+    contentType.includes("application/json") || contentType.includes("+json");
+
+  if (!isJsonContentType) {
+    let preview = "";
+    try {
+      preview = await response.text();
+    } catch {
+      preview = "";
+    }
+
+    const isHtml = looksLikeHtml(contentType, preview);
+
+    if (!response.ok) {
+      const gatewayUnavailable = response.status === 502 || response.status === 503 || response.status === 504;
+      throw new ApiError(
+        isHtml
+          ? `The server returned an HTML error page (HTTP ${response.status}) instead of JSON. Please check the backend service status.`
+          : `The backend returned a non-JSON error response (HTTP ${response.status}).`,
+        {
+          type: "http",
+          status: response.status,
+          reachable: !gatewayUnavailable,
+        }
+      );
+    }
+
+    throw new ApiError(
+      isHtml
+        ? `Received an HTML page (HTTP ${response.status}) instead of JSON from ${url}. Check that the deployed frontend points to the backend API URL rather than the static frontend site.`
+        : `Received a non-JSON response (HTTP ${response.status}) from the backend.`,
+      {
+        type: "invalid_response",
+        status: response.status,
+        reachable: false,
+      }
+    );
   }
 
   let payload = null;
@@ -90,7 +144,7 @@ export async function validateIdentifiers(identifiers) {
     payload = await response.json();
   } catch {
     throw new ApiError(
-      `Received a non-JSON response (HTTP ${response.status}) from the backend.`,
+      `Received malformed JSON (HTTP ${response.status}) from the backend.`,
       { type: "invalid_response", status: response.status, reachable: true }
     );
   }
@@ -109,14 +163,18 @@ export async function validateIdentifiers(identifiers) {
   }
 
   if (!response.ok) {
-    throw new ApiError(
-      `The backend responded with HTTP ${response.status}. Please check the Django server logs.`,
-      {
-        type: "http",
-        status: response.status,
-        reachable: true,
-      }
-    );
+    const backendMessage =
+      payload && typeof payload.message === "string" && payload.message.trim()
+        ? payload.message.trim()
+        : payload && typeof payload.detail === "string" && payload.detail.trim()
+          ? payload.detail.trim()
+          : `The backend responded with HTTP ${response.status}. Please check the Django server logs.`;
+
+    throw new ApiError(backendMessage, {
+      type: "http",
+      status: response.status,
+      reachable: true,
+    });
   }
 
   if (

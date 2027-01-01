@@ -9,6 +9,9 @@ env/
 # Django
 staticfiles/
 media/
+*.sqlite3
+*.sqlite3-journal
+*.db
 
 # Environment secrets
 .env

@@ -87,13 +87,14 @@ WSGI_APPLICATION = "config.wsgi.application"
 # --------------------------------------------------
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
+DB_SSL_REQUIRE = os.environ.get("DB_SSL_REQUIRE", str(not DEBUG)).lower() == "true"
 
 if DATABASE_URL:
     DATABASES = {
         "default": dj_database_url.parse(
             DATABASE_URL,
             conn_max_age=600,
-            ssl_require=not DEBUG
+            ssl_require=DB_SSL_REQUIRE,
         )
     }
 else:
@@ -197,6 +198,38 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 
 # --------------------------------------------------
+# LOGGING
+# --------------------------------------------------
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "standard": {
+            "format": "[%(asctime)s] %(levelname)s %(name)s: %(message)s",
+        },
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "standard",
+        },
+    },
+    "loggers": {
+        "apps.identifiers": {
+            "handlers": ["console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+        "django": {
+            "handlers": ["console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+    },
+}
+
+# --------------------------------------------------
 # PRODUCTION SECURITY
 # --------------------------------------------------
 
@@ -206,4 +239,5 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_SECURE_HSTS_SECONDS", "3600"))
     X_FRAME_OPTIONS = "DENY"

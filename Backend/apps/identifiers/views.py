@@ -1,3 +1,4 @@
+import logging
 
 from django.db import transaction, DatabaseError
 
@@ -9,6 +10,8 @@ from .serializers import IdentifierRequestSerializer
 from .services import process_identifiers
 from .models import IdentifierValidation
 
+logger = logging.getLogger(__name__)
+
 
 class IdentifierValidationView(APIView):
 
@@ -19,9 +22,9 @@ class IdentifierValidationView(APIView):
             return Response(
                 {
                     "success": False,
-                    "errors": serializer.errors
+                    "errors": serializer.errors,
                 },
-                status=status.HTTP_400_BAD_REQUEST
+                status=status.HTTP_400_BAD_REQUEST,
             )
 
         identifiers = serializer.validated_data["identifiers"]
@@ -33,7 +36,7 @@ class IdentifierValidationView(APIView):
                 identifier=item["identifier"],
                 identifier_type=item["identifier_type"],
                 is_valid=item["is_valid"],
-                validation_result=item
+                validation_result=item,
             )
             for item in result["results"]
         ]
@@ -43,19 +46,23 @@ class IdentifierValidationView(APIView):
                 IdentifierValidation.objects.bulk_create(records)
 
         except DatabaseError:
+            logger.exception(
+                "Database error while saving %d identifier validation record(s).",
+                len(records),
+            )
             return Response(
                 {
                     "success": False,
-                    "message": "Unable to save validation results. Please try again."
+                    "message": "Unable to save validation results. Please try again.",
                 },
-                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
 
         return Response(
             {
                 "success": True,
                 "message": "Identifier validation completed successfully.",
-                "data": result
+                "data": result,
             },
-            status=status.HTTP_200_OK
+            status=status.HTTP_200_OK,
         )
