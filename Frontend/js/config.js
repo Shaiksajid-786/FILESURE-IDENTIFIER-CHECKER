@@ -3,9 +3,9 @@
  * Values mirror the existing Django API contract without modifying the backend.
  */
 export const CONFIG = Object.freeze({
-  API_BASE_URL: "http://127.0.0.1:8000",
+  API_BASE_URL: "https://filesure-identifier-checker.onrender.com",
   VALIDATE_ENDPOINT: "/api/validate/",
   MAX_IDENTIFIERS: 100,
-  REQUEST_TIMEOUT_MS: 15000,
-  ALLOWED_ORIGINS_HINT: "https://filesure-backend-jf1s.onrender.com",
+  REQUEST_TIMEOUT_MS: 60000,
+  ALLOWED_ORIGINS_HINT: "https://filesure-frontend.onrender.com",
 });
